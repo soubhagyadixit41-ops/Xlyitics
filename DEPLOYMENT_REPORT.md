@@ -2,7 +2,8 @@
 
 **Repository:** https://github.com/soubhagyadixit41-ops/Xlyitics.git  
 **Application entry point:** `app.main:app`  
-**Release status:** GitHub publication prepared; Render deployment requires the account owner to complete provider authorization and production secret entry.
+**Published commit:** `e3aef7c93ea97f59a86be49afad7c4004761bdf5`  
+**Release status:** GitHub publication verified; Render deployment requires the account owner to complete provider authorization and production secret entry.
 
 ## Published scope
 
@@ -17,6 +18,7 @@ The V2 publishing workspace contains the `app/`, `analytics/`, `alembic/`, `demo
 - Compose configuration: passed.
 - Container import smoke test: passed.
 - Container user check: passed as UID `10001`.
+- GitHub `main` ref: verified at the published commit above.
 
 ## Render handoff
 
