@@ -1,0 +1,67 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: xlytics-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: xlytics-postgres
+    environment:
+      POSTGRES_USER: xlytics
+      POSTGRES_PASSWORD: xlytics_dev_password
+      POSTGRES_DB: xlytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - xlytics_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xlytics"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: xlytics-api
+    environment:
+      DATABASE_URL: postgresql+psycopg://xlytics:xlytics_dev_password@postgres:5432/xlytics
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_BACKEND: local
+      JWT_SECRET_KEY: local-compose-only-secret-change-me
+      COOKIE_SECURE: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+
+  worker:
+    build: .
+    container_name: xlytics-worker
+    command: ["python", "-m", "app.jobs.worker"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://xlytics:xlytics_dev_password@postgres:5432/xlytics
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_BACKEND: local
+      JWT_SECRET_KEY: local-compose-only-secret-change-me
+      COOKIE_SECURE: "false"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  xlytics_pg_data:

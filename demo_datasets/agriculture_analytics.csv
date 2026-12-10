@@ -1,0 +1,31 @@
+Farm_ID,Region,SoilType,CropType,Temperature,Humidity,Moisture,Nitrogen,Potassium,Phosphorous,FertilizerName,Yield_Index
+F001,North,Loamy,Wheat,24,68,42,82,44,36,Urea,78
+F002,South,Sandy,Maize,31,55,28,54,32,25,DAP,61
+F003,East,Clay,Rice,29,82,64,76,48,42,NPK 10-26-26,84
+F004,West,Black,Cotton,34,49,31,61,54,28,MOP,66
+F005,North,Loamy,Barley,22,65,39,79,41,34,Urea,74
+F006,South,Red,Maize,33,52,25,50,29,23,DAP,58
+F007,East,Clay,Rice,28,85,67,80,50,44,NPK 10-26-26,88
+F008,West,Sandy,Cotton,35,45,22,47,36,21,MOP,55
+F009,North,Black,Wheat,25,70,45,85,47,38,Urea,81
+F010,South,Loamy,Sugarcane,30,76,58,74,51,40,NPK 20-20-20,82
+F011,East,Clay,Rice,27,88,69,83,52,45,NPK 10-26-26,91
+F012,West,Red,Cotton,36,43,20,45,34,19,MOP,52
+F013,North,Loamy,Wheat,23,67,41,81,43,35,Urea,77
+F014,South,Sandy,Millets,32,50,24,49,28,22,DAP,56
+F015,East,Black,Sugarcane,29,79,60,78,55,43,NPK 20-20-20,86
+F016,West,Clay,Cotton,34,47,29,58,45,26,MOP,63
+F017,North,Loamy,Barley,21,64,38,77,40,33,Urea,72
+F018,South,Red,Maize,31,54,27,53,30,24,DAP,60
+F019,East,Clay,Rice,28,84,66,81,51,44,NPK 10-26-26,89
+F020,West,Sandy,Cotton,37,42,18,42,31,17,MOP,49
+F021,North,Black,Wheat,24,69,44,84,46,37,Urea,80
+F022,South,Loamy,Sugarcane,30,77,57,73,50,39,NPK 20-20-20,83
+F023,East,Clay,Rice,29,86,68,82,53,46,NPK 10-26-26,90
+F024,West,Red,Millets,35,44,21,46,33,20,DAP,53
+F025,North,Loamy,Wheat,23,66,40,80,42,35,Urea,76
+F026,South,Sandy,Maize,32,51,26,52,29,23,DAP,59
+F027,East,Black,Sugarcane,30,78,59,77,54,42,NPK 20-20-20,85
+F028,West,Clay,Cotton,34,48,30,59,46,27,MOP,64
+F029,North,Loamy,Wheat,26,72,48,110,60,51,Urea,95
+F030,South,Sandy,Millets,39,38,14,30,20,12,DAP,38

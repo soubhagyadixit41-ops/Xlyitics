@@ -1,0 +1,33 @@
+Date,Region,Sales_Channel,Product_Category,Units_Sold,Revenue,Profit,Discount_Percent,Customer_Rating
+2026-01-05,North,Online,Electronics,42,12600,3150,8,4.6
+2026-01-08,South,Retail,Home Decor,28,4200,910,12,4.1
+2026-01-12,West,Online,Fashion,65,7800,1950,15,4.3
+2026-01-16,East,Distributor,Industrial,18,14400,3600,5,4.7
+2026-01-20,North,Retail,Electronics,31,9300,2480,10,4.4
+2026-01-24,South,Online,Fashion,72,8640,2100,18,4.0
+2026-01-28,West,Distributor,Home Decor,22,3300,740,6,4.2
+2026-02-02,East,Online,Electronics,54,16200,4200,7,4.8
+2026-02-06,North,Distributor,Industrial,20,16000,4100,4,4.6
+2026-02-10,South,Retail,Home Decor,35,5250,1180,11,4.0
+2026-02-14,West,Online,Fashion,80,9600,2450,16,4.5
+2026-02-18,East,Retail,Electronics,38,11400,3020,9,4.4
+2026-02-22,North,Online,Fashion,69,8280,2160,14,4.3
+2026-02-26,South,Distributor,Industrial,16,12800,3250,5,4.5
+2026-03-03,West,Retail,Home Decor,30,4500,950,13,3.9
+2026-03-07,East,Online,Electronics,60,18000,4700,6,4.9
+2026-03-11,North,Retail,Home Decor,33,4950,1110,12,4.2
+2026-03-15,South,Online,Fashion,88,10560,2650,19,4.1
+2026-03-19,West,Distributor,Industrial,24,19200,5000,4,4.8
+2026-03-23,East,Retail,Fashion,58,6960,1680,17,4.0
+2026-03-27,North,Online,Electronics,95,28500,7600,6,4.9
+2026-03-31,South,Retail,Home Decor,27,4050,820,14,3.8
+2026-04-04,West,Online,Electronics,48,14400,3650,8,4.6
+2026-04-08,East,Distributor,Industrial,21,16800,4300,3,4.7
+2026-04-12,North,Retail,Fashion,62,7440,1810,16,4.1
+2026-04-16,South,Online,Electronics,52,15600,3900,9,4.5
+2026-04-20,West,Retail,Home Decor,41,6150,1340,13,4.0
+2026-04-24,East,Online,Fashion,77,9240,2350,15,4.4
+2026-04-28,North,Distributor,Industrial,19,15200,3950,4,4.6
+2026-05-02,South,Retail,Fashion,55,6600,1480,18,3.9
+2026-05-06,West,Online,Electronics,58,17400,4550,7,4.7
+2026-05-10,East,Retail,Home Decor,39,5850,1280,12,4.1

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XLYTICS | Dataset workspace</title>
+
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Explore dataset summaries, statistics, quality checks, charts, and AI-assisted dataset chat.">
+</head>
+<body>
+    <div class="app-container" id="dashboard-view">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <span class="logo-icon">X</span>
+                <span class="logo-text">XLYTICS</span>
+            </div>
+
+            <nav>
+                <ul class="nav-list">
+                    <li class="nav-item active"><a href="#summary-section"><span class="nav-item-icon">01</span> <span class="nav-item-text">Overview</span></a></li>
+                    <li class="nav-item"><a href="#quality-section"><span class="nav-item-icon">02</span> <span class="nav-item-text">Data quality</span></a></li>
+                    <li class="nav-item"><a href="#visualizations-section"><span class="nav-item-icon">03</span> <span class="nav-item-text">Visualizations</span></a></li>
+                    <li class="nav-item"><a href="#insights-section"><span class="nav-item-icon">04</span> <span class="nav-item-text">AI insights</span></a></li>
+                    <li class="nav-item"><a href="#query-section"><span class="nav-item-icon">05</span> <span class="nav-item-text">Ask your data</span></a></li>
+                </ul>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <a href="/" class="btn btn-secondary" style="width: 100%; text-align: center; display: block;">
+                    <span class="btn-icon">+</span> New dataset
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-meta">
+                    <div class="eyebrow">DATASET WORKSPACE <span class="live-pill"><span></span> LIVE</span></div>
+                    <h1 id="dataset-title">Interactive dataset profile</h1>
+                    <p class="dataset-id">ID <span>{{ file_id }}</span></p>
+                </div>
+                <div class="header-actions">
+                    <div id="auth-logged-out" class="auth-btn-group">
+                        <button type="button" class="btn btn-secondary btn-sm" id="open-login-btn">Sign In</button>
+                    </div>
+                    <div id="auth-logged-in" class="auth-btn-group" hidden>
+                        <span id="auth-user-label" class="auth-user-pill"></span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+                    </div>
+                    <button class="btn btn-secondary" id="btn-export-json" title="Download raw profile data as JSON"><span class="btn-icon">&#8595;</span> JSON</button>
+                    <button class="btn btn-primary" id="btn-export-pdf" title="Generate and download PDF printout"><span class="btn-icon">&#8595;</span> PDF report</button>
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">Light mode</button>
+                </div>
+            </header>
+
+            <section class="metrics-grid">
+                <div class="metric-card summary-skeleton skeleton">
+                    <div class="metric-header">
+                        <span class="metric-title">Total records</span>
+                        <span class="metric-icon">ROWS</span>
+                    </div>
+                    <div class="metric-value" id="metric-rows">-</div>
+                    <div class="metric-footer" id="rows-badge">Dataset volume</div>
+                </div>
+
+                <div class="metric-card summary-skeleton skeleton">
+                    <div class="metric-header">
+                        <span class="metric-title">Columns</span>
+                        <span class="metric-icon">COLS</span>
+                    </div>
+                    <div class="metric-value" id="metric-cols">-</div>
+                    <div class="metric-footer">Dimensional features</div>
+                </div>
+
+                <div class="metric-card quality-skeleton skeleton">
+                    <div class="metric-header">
+                        <span class="metric-title">Health index</span>
+                        <span class="metric-icon">HEALTH</span>
+                    </div>
+                    <div class="metric-value" id="metric-quality">-%</div>
+                    <div class="metric-footer" id="quality-badge">Data reliability</div>
+                </div>
+
+                <div class="metric-card summary-skeleton skeleton">
+                    <div class="metric-header">
+                        <span class="metric-title">Duplicate rows</span>
+                        <span class="metric-icon">DUPES</span>
+                    </div>
+                    <div class="metric-value" id="metric-dups">-</div>
+                    <div class="metric-footer" id="dup-badge">Identical records</div>
+                </div>
+            </section>
+
+            <section id="summary-section" class="section-grid">
+                <div class="card summary-skeleton skeleton">
+                    <h2 class="card-title"><span>Dataset feature specifications</span><span class="section-kicker">SCHEMA</span></h2>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Column Name</th>
+                                    <th>Detected Type</th>
+                                    <th>Missing (Nulls)</th>
+                                    <th>Unique Values</th>
+                                </tr>
+                            </thead>
+                            <tbody id="columns-table-body">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading column profiles...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card summary-skeleton skeleton" style="justify-content: flex-start; gap: 1.5rem;">
+                    <h2 class="card-title"><span>Profile summary</span><span class="section-kicker">RUN STATUS</span></h2>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.9rem;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-secondary);">Execution Status</span>
+                            <span style="font-weight: 600; color: var(--accent-success);">Completed</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-secondary);">Memory Allocated</span>
+                            <span id="meta-memory" style="font-weight: 600;">Calculating...</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <span style="color: var(--text-secondary);">Pipeline Version</span>
+                            <span style="font-weight: 600;">XLYTICS V2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quality-section" class="section-grid">
+                <div class="card quality-skeleton skeleton full-width">
+                    <h2 class="card-title"><span>Numerical indicators</span><span class="section-kicker">DESCRIPTIVE STATS</span></h2>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Mean (Average)</th>
+                                    <th>Median (50%)</th>
+                                    <th>Std Dev</th>
+                                    <th>Min</th>
+                                    <th>Max</th>
+                                    <th>Quartiles (IQR)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stats-table-body">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading statistical overview...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card quality-skeleton skeleton full-width">
+                    <h2 class="card-title"><span>Automated health alerts</span><span class="section-kicker">QUALITY SIGNALS</span></h2>
+                    <div class="warning-list" id="quality-findings-list">
+                        <div style="color: var(--text-muted); text-align: center; padding: 1rem;">Scanning dataset structures...</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="visualizations-section" class="card">
+                <h2 class="card-title"><span>Interactive data explorations</span><span class="section-kicker">PLOTLY VIEWS</span></h2>
+
+                <div class="charts-skeleton" style="text-align: center; padding: 5rem 0;">
+                    <div class="skeleton-chart skeleton" style="width: 100%; max-width: 800px; margin: 0 auto;"></div>
+                    <p style="margin-top: 1.5rem; color: var(--text-muted);">Generating Plotly data models...</p>
+                </div>
+
+                <div class="charts-grid" id="visualizations-grid"></div>
+            </section>
+
+            <section id="insights-section" class="card insights-skeleton skeleton">
+                <h2 class="card-title"><span>AI analytics insights</span><span class="section-kicker">SIGNALS</span></h2>
+
+                <div class="insights-container" id="insights-cards-container">
+                    <div style="color: var(--text-muted); text-align: center; padding: 1rem; width: 100%;">
+                        Extracting statistical patterns...
+                    </div>
+                </div>
+            </section>
+
+            <section id="query-section" class="card">
+                <h2 class="card-title"><span>Ask your data</span><span class="section-kicker">GROUNDED CHAT</span></h2>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: -0.5rem; margin-bottom: 0.5rem;">
+                    Ask analytical questions grounded in the uploaded dataset context, statistics, correlations, outliers, and generated insights.
+                </p>
+                <div id="provider-indicator" style="color: var(--text-muted); font-size: 0.8rem; margin-top: -0.25rem;">
+                    <span class="provider-dot"></span> Checking active provider...
+                </div>
+
+                <div class="suggested-questions" id="suggested-questions">
+                    <button type="button" class="suggestion-chip">Summarize this dataset</button>
+                    <button type="button" class="suggestion-chip">What anomalies exist?</button>
+                    <button type="button" class="suggestion-chip">Which variables are correlated?</button>
+                    <button type="button" class="suggestion-chip">What trends do you observe?</button>
+                    <button type="button" class="suggestion-chip">What data quality issues exist?</button>
+                    <button type="button" class="suggestion-chip">Which categories dominate the dataset?</button>
+                </div>
+
+                <div class="chat-history" id="chat-history">
+                    <div class="chat-message assistant">
+                        <div class="chat-role">Dataset Assistant</div>
+                        <div class="chat-bubble">
+                            Ask a question to get a concise answer based only on the uploaded dataset context.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-status" id="chat-status" aria-live="polite"></div>
+
+                <form id="chat-form" class="chat-input-row">
+                    <textarea id="chat-input" class="query-input chat-input" placeholder="Ask about patterns, anomalies, correlations, trends, or category dominance..." required rows="3"></textarea>
+                    <button type="submit" id="chat-submit-btn" class="btn btn-primary chat-submit-btn"><span class="btn-icon">&#8593;</span> Ask XLYTICS</button>
+                </form>
+
+                <div class="chat-error" id="chat-error" hidden>
+                    The dataset assistant could not answer right now. Check Ollama setup and try again.
+                </div>
+            </section>
+
+            <footer style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 2rem 0; border-top: 1px solid var(--border-color);">
+                <p>XLYTICS V2 <span class="footer-separator">•</span> Your data. Clearer decisions.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="auth-modal-backdrop" id="auth-modal" hidden>
+        <div class="auth-modal card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <div class="auth-modal-header">
+                <h2 id="auth-modal-title">Sign in to XLytics</h2>
+                <button type="button" class="auth-close-btn" id="auth-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tab-login">Sign In</button>
+                <button type="button" class="auth-tab" id="tab-register">Create Account</button>
+            </div>
+            <div class="auth-feedback error" id="auth-error" hidden></div>
+            <div class="auth-feedback success" id="auth-success" hidden></div>
+
+            <form id="login-form" class="auth-form">
+                <label class="auth-field">
+                    <span>Email</span>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com">
+                </label>
+                <label class="auth-field">
+                    <span>Password</span>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password">
+                </label>
+                <button type="submit" class="btn btn-primary" id="login-submit-btn">Sign In</button>
+            </form>
+
+            <form id="register-form" class="auth-form" hidden>
+                <label class="auth-field">
+                    <span>Full Name</span>
+                    <input type="text" id="register-name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Jane Doe">
+                </label>
+                <label class="auth-field">
+                    <span>Email</span>
+                    <input type="email" id="register-email" required autocomplete="email" placeholder="you@example.com">
+                </label>
+                <label class="auth-field">
+                    <span>Password (min 8 chars)</span>
+                    <input type="password" id="register-password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Create a strong password">
+                </label>
+                <label class="auth-field">
+                    <span>Confirm Password</span>
+                    <input type="password" id="register-confirm" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Repeat your password">
+                </label>
+                <button type="submit" class="btn btn-primary" id="register-submit-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

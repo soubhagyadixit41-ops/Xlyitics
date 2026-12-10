@@ -1,0 +1,34 @@
+## Environment files and secrets
+.env
+.env.*
+!.env.example
+.env.production.backup
+
+# Git and development environments
+.git
+.gitignore
+.agents
+.venv
+.venv-*
+
+# Python caches and local tooling
+__pycache__
+*.py[cod]
+*.log
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage*
+
+# User data and generated files
+uploads
+temp
+generated_reports
+*.db
+*.sqlite
+*.sqlite3
+
+# Tests and internal reports
+tests
+PHASE_*.md
+uvicorn-*.log

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XLYTICS | Your data. Clearer decisions.</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="XLYTICS turns CSV and Excel files into clear dashboards, insights, anomaly signals, and grounded dataset conversations.">
+</head>
+<body class="landing-page minimal-landing">
+    <main class="minimal-shell">
+        <nav class="minimal-nav">
+            <a class="brand-lockup" href="/">
+                <span class="brand-mark">X</span>
+                <span class="brand-name">XLYTICS</span>
+            </a>
+            <div class="nav-links" aria-label="Primary navigation">
+                <a href="#features">Capabilities</a>
+                <a href="#demo-panel">Demo workspace</a>
+                <a href="#workflow">Workflow</a>
+            </div>
+            <div class="auth-controls">
+                <div id="auth-logged-out" class="auth-btn-group">
+                    <button type="button" class="btn btn-secondary btn-sm" id="open-login-btn">Sign In</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="open-register-btn">Register</button>
+                </div>
+                <div id="auth-logged-in" class="auth-btn-group" hidden>
+                    <span id="auth-user-label" class="auth-user-pill"></span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">Light</button>
+            </div>
+        </nav>
+
+        <section class="minimal-hero">
+            <div class="minimal-copy">
+                <div class="hero-eyebrow"><span class="status-dot"></span>Decision intelligence for every dataset</div>
+                <h1>XLYTICS</h1>
+                <p class="hero-tagline">Your data. Clearer decisions.</p>
+                <p>Upload a CSV or Excel file and instantly move from raw rows to dashboards, data quality signals, anomaly detection, AI insights, and grounded dataset chat.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large" id="hero-upload-btn"><span class="btn-icon">+</span>Upload Dataset</button>
+                    <button class="btn btn-secondary btn-large" id="try-demo-btn"><span class="btn-icon">&#9654;</span>Try Demo Dataset</button>
+                </div>
+                <div class="hero-proof"><span>CSV</span><span>XLSX</span><span>Private by default</span><span>FastAPI + Pandas</span></div>
+            </div>
+
+            <div class="ai-hero-art" aria-label="AI analytics illustration">
+                <div class="art-card art-card-main">
+                    <div class="art-window-bar"><span></span><span></span><span></span></div>
+                    <div class="art-chart-row">
+                        <span style="height: 42%"></span>
+                        <span style="height: 70%"></span>
+                        <span style="height: 52%"></span>
+                        <span style="height: 86%"></span>
+                    </div>
+                    <div class="art-pie"></div>
+                    <div class="art-lines"><span></span><span></span><span></span></div>
+                    <div class="art-metric"><small>DATA HEALTH</small><strong>94.8%</strong><span>+12.4% this run</span></div>
+                </div>
+                <div class="art-card art-card-float" aria-hidden="true">
+                    <span class="float-kicker">LIVE</span>
+                    <strong>Insight engine</strong>
+                    <small>Patterns found in seconds</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section" id="workflow" aria-label="XLYTICS workflow">
+            <div class="section-heading compact">
+                <span>From file to focus</span>
+                <h2>A sharper path from data to action.</h2>
+            </div>
+            <div class="workflow-steps">
+                <div class="workflow-step"><span>01</span><strong>Upload</strong><small>Bring a CSV or Excel file</small></div>
+                <i aria-hidden="true">&#8594;</i>
+                <div class="workflow-step"><span>02</span><strong>Analyze</strong><small>Profile structure and quality</small></div>
+                <i aria-hidden="true">&#8594;</i>
+                <div class="workflow-step"><span>03</span><strong>Understand</strong><small>Reveal charts and insights</small></div>
+                <i aria-hidden="true">&#8594;</i>
+                <div class="workflow-step"><span>04</span><strong>Decide</strong><small>Chat, export, and share</small></div>
+            </div>
+        </section>
+
+        <section class="minimal-upload" id="upload-section" aria-label="Upload dataset">
+            <div class="upload-zone upload-zone-modern" id="drop-zone">
+                <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="img">
+                        <path d="M12 16V4m0 0 5 5m-5-5-5 5"></path>
+                        <path d="M20 16.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5"></path>
+                    </svg>
+                </div>
+                <div class="upload-instructions">
+                    <h2>Drop in your next decision</h2>
+                    <p>Drag and drop a CSV or Excel file, or click to browse.</p>
+                </div>
+                <input type="file" id="file-input" class="file-input" accept=".csv, .xlsx, .xls">
+                <div class="upload-status" id="upload-status">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                    </div>
+                    <div class="status-text" id="progress-text">Uploading file...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-panel minimal-demo-panel" id="demo-panel" hidden>
+            <div class="section-heading compact">
+                <span>Choose a Demo Dataset</span>
+                <h2>Select any dataset to explore instantly</h2>
+            </div>
+            <div class="demo-grid">
+                <button class="demo-option retail" data-demo-id="sales">
+                    <span class="demo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 19V9"></path><path d="M10 19V5"></path><path d="M16 19v-8"></path><path d="M22 19H2"></path></svg>
+                    </span>
+                    <strong>Retail Sales Analytics</strong>
+                    <span>Revenue trends, regional performance, customer insights</span>
+                    <em>Launch Demo</em>
+                </button>
+                <button class="demo-option crop" data-demo-id="agriculture">
+                    <span class="demo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-8 12-9 1 8-2 12-7 12"></path><path d="M4 20c3-5 7-8 12-10"></path></svg>
+                    </span>
+                    <strong>Agriculture Analytics</strong>
+                    <span>Crop yield, soil analysis, fertilizer patterns</span>
+                    <em>Launch Demo</em>
+                </button>
+                <button class="demo-option marketing" data-demo-id="customers">
+                    <span class="demo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </span>
+                    <strong>Customer Intelligence</strong>
+                    <span>Segmentation, churn analysis, behavioral insights</span>
+                    <em>Launch Demo</em>
+                </button>
+            </div>
+            <div class="demo-status" id="demo-status" aria-live="polite"></div>
+        </section>
+
+        <section class="landing-features" id="features" aria-label="Platform capabilities">
+            <div class="section-heading compact feature-heading">
+                <span>Built for the full analysis loop</span>
+                <h2>Everything you need to see the signal.</h2>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg>
+                </span>
+                <h3>Automated dashboards</h3>
+                <p>Go from upload to a decision-ready profile.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 16 4-4 3 3 5-7"></path></svg>
+                </span>
+                <h3>AI dataset chat</h3>
+                <p>Ask grounded questions in plain language.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M9 15h6"></path><path d="M9 18h4"></path></svg>
+                </span>
+                <h3>Data quality analysis</h3>
+                <p>Find missingness, duplicates, and structural risk.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                </span>
+                <h3>Correlation analysis</h3>
+                <p>Surface relationships across numeric features.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 5-6"></path></svg></span>
+                <h3>Anomaly detection</h3>
+                <p>Spot unusual values before they become noise.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l3 3v17H6z"></path><path d="M15 2v4h4"></path><path d="M9 13h6"></path><path d="M9 17h4"></path></svg></span>
+                <h3>PDF report export</h3>
+                <p>Package the story into a polished report.</p>
+            </div>
+        </section>
+
+        <section class="my-datasets-section card" id="my-datasets-section" hidden>
+            <div class="section-heading compact" style="text-align: left; margin-bottom: 1rem;">
+                <span>Private Workspace</span>
+                <h2>Your Uploaded Datasets</h2>
+            </div>
+            <div id="my-datasets-list" class="my-datasets-list"></div>
+        </section>
+    </main>
+
+    <div class="auth-modal-backdrop" id="auth-modal" hidden>
+        <div class="auth-modal card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <div class="auth-modal-header">
+                <h2 id="auth-modal-title">Sign in to XLytics</h2>
+                <button type="button" class="auth-close-btn" id="auth-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tab-login">Sign In</button>
+                <button type="button" class="auth-tab" id="tab-register">Create Account</button>
+            </div>
+            <div class="auth-feedback error" id="auth-error" hidden></div>
+            <div class="auth-feedback success" id="auth-success" hidden></div>
+
+            <form id="login-form" class="auth-form">
+                <label class="auth-field">
+                    <span>Email</span>
+                    <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com">
+                </label>
+                <label class="auth-field">
+                    <span>Password</span>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password">
+                </label>
+                <button type="submit" class="btn btn-primary" id="login-submit-btn">Sign In</button>
+            </form>
+
+            <form id="register-form" class="auth-form" hidden>
+                <label class="auth-field">
+                    <span>Full Name</span>
+                    <input type="text" id="register-name" required minlength="2" maxlength="120" autocomplete="name" placeholder="Jane Doe">
+                </label>
+                <label class="auth-field">
+                    <span>Email</span>
+                    <input type="email" id="register-email" required autocomplete="email" placeholder="you@example.com">
+                </label>
+                <label class="auth-field">
+                    <span>Password (min 8 chars)</span>
+                    <input type="password" id="register-password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Create a strong password">
+                </label>
+                <label class="auth-field">
+                    <span>Confirm Password</span>
+                    <input type="password" id="register-confirm" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Repeat your password">
+                </label>
+                <button type="submit" class="btn btn-primary" id="register-submit-btn">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

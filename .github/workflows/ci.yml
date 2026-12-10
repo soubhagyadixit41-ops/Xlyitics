@@ -1,0 +1,27 @@
+name: XLytics V2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ""
+      REDIS_URL: ""
+      STORAGE_BACKEND: local
+      JWT_SECRET_KEY: ci-only-test-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q app analytics tests alembic
+      - run: python -m unittest discover -s tests -p 'test_v2_phase6_asgi_smoke.py' -v
+      - run: python -m unittest discover -s tests -p 'test_v2_phase5_storage.py' -v
+      - run: python -m unittest discover -s tests -p 'test_v2_phase5_asgi.py' -v
+      - run: python verify_analytics.py
